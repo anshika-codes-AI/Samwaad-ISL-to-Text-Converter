@@ -1,0 +1,23 @@
+:root {
+  --bg-main: #080b12;
+  --bg-card: rgba(255, 255, 255, 0.055);
+  --bg-card-strong: rgba(255, 255, 255, 0.09);
+
+  --accent: #ffc107;
+  --accent-soft: rgba(255, 193, 7, 0.16);
+  --accent-border: rgba(255, 193, 7, 0.35);
+
+  --cyan: #38bdf8;
+  --green: #22c55e;
+  --danger: #ef4444;
+
+  --text-main: #ffffff;
+  --text-soft: #d4d4d8;
+  --text-muted: #9ca3af;
+
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+
+  --shadow-gold: 0 0 45px rgba(255, 193, 7, 0.18);
+}

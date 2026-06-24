@@ -1,0 +1,7 @@
+{
+    "model": "BiLSTM + Attention",
+    "test_samples": 92,
+    "num_classes": 92,
+    "test_accuracy": 0.6413043478260869,
+    "test_top3_accuracy": 0.8913043478260869
+}

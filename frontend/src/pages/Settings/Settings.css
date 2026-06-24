@@ -1,0 +1,103 @@
+.settings-page {
+  min-height: 100vh;
+  padding: 130px 24px 70px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.settings-header {
+  margin-bottom: 32px;
+}
+
+.settings-header h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  margin: 8px 0;
+}
+
+.settings-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.settings-card {
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-gold);
+}
+
+.settings-card h3 {
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+
+.settings-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-soft);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.settings-card input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.settings-card span {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.toggle-row {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+.settings-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.settings-actions button {
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #111;
+  font-weight: 900;
+}
+
+.settings-actions .danger-btn {
+  background: rgba(239, 68, 68, 0.18);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.settings-saved {
+  margin-top: 16px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 850px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}

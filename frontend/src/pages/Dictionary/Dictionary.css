@@ -1,0 +1,279 @@
+.dictionary-page {
+  min-height: 100vh;
+  padding: 120px 24px 70px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.dictionary-hero {
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+.dictionary-hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height: 1;
+  margin: 10px 0 18px;
+}
+
+.dictionary-hero p {
+  color: var(--text-muted);
+  font-size: 1.08rem;
+}
+
+.dictionary-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.dictionary-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(20px);
+}
+
+.dictionary-search input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.dictionary-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.category-filters {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-filters button,
+.alphabet-filter button {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--bg-card-strong);
+  color: var(--text-soft);
+  border: 1px solid var(--border-soft);
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.category-filters button.active,
+.alphabet-filter button.active {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+
+.category-filters button:hover,
+.alphabet-filter button:hover {
+  border-color: var(--accent-border);
+}
+
+.alphabet-filter {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 28px;
+}
+
+.alphabet-filter button {
+  width: 45px;
+  height: 45px;
+  padding: 0;
+}
+
+.alphabet-filter button:first-child {
+  width: auto;
+  padding: 0 18px;
+}
+
+.dictionary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.sign-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-gold);
+}
+
+.sign-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sign-card-header h3 {
+  font-size: 1.55rem;
+}
+
+.sign-card-header span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--bg-card-strong);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sign-video-box {
+  position: relative;
+  height: 210px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255, 193, 7, 0.12), transparent 28%),
+    radial-gradient(circle at 75% 60%, rgba(56, 189, 248, 0.12), transparent 30%),
+    rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 18px;
+}
+
+.sign-video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sign-video-box p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-main);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.sign-video-box video[src] + p {
+  display: none;
+}
+
+.sign-description {
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  min-height: 52px;
+}
+
+.sign-card button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.sign-card button:hover {
+  background: var(--accent-soft);
+}
+
+.dictionary-empty {
+  color: var(--text-muted);
+}
+
+.sign-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.sign-modal {
+  position: relative;
+  width: min(760px, 100%);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: rgba(12, 15, 24, 0.96);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-gold);
+}
+
+.sign-modal h2 {
+  font-size: 2.4rem;
+  margin: 8px 0 18px;
+}
+
+.modal-video {
+  width: 100%;
+  max-height: 420px;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+  background: black;
+}
+
+.sign-modal p {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-card-strong);
+  color: var(--text-main);
+  font-size: 1.5rem;
+}
+
+@media (max-width: 1100px) {
+  .dictionary-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .category-filters {
+    justify-content: flex-start;
+  }
+
+  .dictionary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .dictionary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.practice-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #111;
+  font-weight: 900;
+}

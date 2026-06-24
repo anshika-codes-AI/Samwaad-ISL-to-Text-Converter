@@ -1,0 +1,67 @@
+.recognition-page {
+  min-height: 100vh;
+  padding: 110px 24px 120px;
+}
+
+.recognition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  gap: 22px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+  .recognition-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.right-panel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.practice-banner {
+  max-width: 1800px;
+  margin: 0 auto 18px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 193, 7, 0.12);
+  border: 1px solid rgba(255, 193, 7, 0.32);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+}
+
+.practice-banner span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.practice-banner strong {
+  font-size: 1.15rem;
+}
+
+.practice-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.close-practice-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  font-size: 1.2rem;
+  font-weight: 900;
+  border: 1px solid var(--border-soft);
+}
+
+.close-practice-btn:hover {
+  background: rgba(255, 193, 7, 0.18);
+  color: var(--accent);
+}

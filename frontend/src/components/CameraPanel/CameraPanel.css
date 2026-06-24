@@ -1,0 +1,71 @@
+.camera-panel {
+  padding: 22px;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.camera-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.camera-status-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.camera-frame {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-soft);
+}
+
+.camera-frame.recording {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-gold);
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  background:
+    radial-gradient(circle at center, rgba(255, 193, 7, 0.08), transparent 45%);
+}
+
+.camera-placeholder h3 {
+  color: var(--text-main);
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.processing-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}

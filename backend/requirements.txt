@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+tensorflow==2.16.1
+mediapipe==0.10.14
+opencv-python==4.9.0.80
+numpy==1.26.4

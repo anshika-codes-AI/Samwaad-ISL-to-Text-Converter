@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Virtual environments
+mp_env/
+venv/
+env/
+
+# Environment files
+.env
+.env.*
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Backend runtime files
+backend/temp_videos/
+
+# Generated datasets and artifacts
+processed_landmarks/
+processed_mixed/
+processed_mixed.zip
+Samwaad_Dataset/
+X_train.npy
+X_val.npy
+X_test.npy
+y_train.npy
+y_val.npy
+y_test.npy
+processed_counts.csv
+
+# Logs and local editor files
+*.log
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,13 @@
+{
+    "model": "BiLSTM + Attention + Landmark Augmentation",
+    "input_shape": "(32, 225)",
+    "num_classes": 92,
+    "train_samples": 552,
+    "val_samples": 92,
+    "best_val_accuracy": 1.0,
+    "best_val_top3_accuracy": 1.0,
+    "best_val_loss": 0.027943205088377,
+    "epochs_trained": 200,
+    "batch_size": 16,
+    "learning_rate": 0.0005
+}

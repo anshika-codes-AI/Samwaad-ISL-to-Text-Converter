@@ -1,0 +1,77 @@
+.control-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 50;
+
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+
+  background: rgba(10, 12, 18, 0.78);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-gold);
+}
+
+.dock-btn {
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--bg-card-strong);
+  color: var(--text-main);
+  font-weight: 700;
+  border: 1px solid var(--border-soft);
+  transition: 0.2s ease;
+}
+
+.dock-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+}
+
+.dock-btn.primary {
+  background: var(--accent);
+  color: #111;
+}
+
+.dock-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.dock-btn.recording {
+  background: rgba(239, 68, 68, 0.18);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.dock-btn.ghost {
+  background: transparent;
+}
+
+.dock-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .control-dock {
+    width: calc(100% - 28px);
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 24px;
+  }
+
+  .dock-btn {
+    flex: 1;
+    min-width: 130px;
+  }
+}
+.dock-btn.stop-camera {
+  background: rgba(239, 68, 68, 0.18);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}

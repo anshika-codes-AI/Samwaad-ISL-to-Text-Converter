@@ -1,0 +1,26 @@
+.confidence-meter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.confidence-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--accent-border);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-gold);
+}
+
+.confidence-ring span {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.confidence-meter p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

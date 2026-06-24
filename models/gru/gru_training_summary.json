@@ -1,0 +1,13 @@
+{
+    "model": "GRU",
+    "input_shape": "(32, 225)",
+    "num_classes": 92,
+    "train_samples": 368,
+    "val_samples": 184,
+    "best_val_accuracy": 0.06521739065647125,
+    "best_val_top3_accuracy": 0.14130434393882751,
+    "best_val_loss": 4.4996418952941895,
+    "epochs_trained": 33,
+    "batch_size": 16,
+    "learning_rate": 0.0005
+}
