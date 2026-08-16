@@ -163,26 +163,51 @@ def sample_or_pad(sequence):
 
     return sequence.astype(np.float32)
 
-
 def preprocess_video(video_path):
     cap = cv2.VideoCapture(video_path)
+
+    if not cap.isOpened():
+        raise RuntimeError("Could not open video")
+
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+
+    if total_frames <= 0:
+        cap.release()
+        raise RuntimeError("Could not determine video frame count")
+
+    # We only need SEQ_LEN frames for the model
+    num_frames = min(total_frames, SEQ_LEN)
+
+    frame_indices = np.linspace(
+        0,
+        total_frames - 1,
+        num_frames
+    ).astype(int)
+
     sequence = []
 
     with mp_holistic.Holistic(
         static_image_mode=False,
-        model_complexity=1,
-        smooth_landmarks=True,
+        model_complexity=0,
+        smooth_landmarks=False,
         enable_segmentation=False,
         refine_face_landmarks=False
     ) as holistic:
 
-        while True:
+        for frame_idx in frame_indices:
+
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(frame_idx))
+
             ret, frame = cap.read()
 
             if not ret:
-                break
+                continue
 
-            frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            frame_rgb = cv2.cvtColor(
+                frame,
+                cv2.COLOR_BGR2RGB
+            )
+
             results = holistic.process(frame_rgb)
 
             landmarks = extract_landmarks(results)
@@ -194,8 +219,7 @@ def preprocess_video(video_path):
 
     final_sequence = sample_or_pad(sequence)
 
-    return final_sequence
-
+    return final_sequence.astype(np.float32)
 
 def predict_from_sequence(sequence):
     input_data = np.expand_dims(sequence, axis=0)
