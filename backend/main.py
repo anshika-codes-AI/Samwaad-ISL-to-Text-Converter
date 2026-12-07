@@ -63,6 +63,17 @@ if IS_V2:
 print("Model loaded. Classes:", len(idx_to_label), "| ensemble members:", len(models))
 
 
+def run_models(batch):
+    """Average the ensemble's probabilities. A direct call, not model.predict():
+    predict() rebuilds its graph for every new batch size (~2.5 s per model)."""
+    return np.mean([np.asarray(m(batch, training=False)) for m in models], axis=0)
+
+
+# Warm up once at startup so the first user doesn't wait for TensorFlow's setup
+run_models(np.zeros((1, *model.input_shape[1:]), dtype=np.float32))
+print("Models warmed up.")
+
+
 # =========================
 # FastAPI App
 # =========================
@@ -79,7 +90,7 @@ app.add_middleware(
 
 def predict_from_sequence(sequence):
     batch = np.expand_dims(sequence, axis=0)
-    probs = np.mean([m.predict(batch, verbose=0)[0] for m in models], axis=0)
+    probs = run_models(batch.astype(np.float32))[0]
 
     top3 = [
         {"label": idx_to_label[int(idx)], "confidence": float(probs[idx])}

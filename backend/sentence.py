@@ -189,7 +189,9 @@ def _rules_english(words):
         elif v == "WANT" and len(verbs) > 1:
             s = f"{subj} {'wants' if subj in ('he', 'she') else 'want'} to {_en(verbs[1])} {noun}"
         else:
-            verb = _en(v) + ("s" if subj in ("he", "she") else "")
+            verb = _en(v)
+            if subj in ("he", "she"):
+                verb = verb[:-1] + "ies" if verb.endswith("y") and verb[-2:-1] not in "aeiou" else verb + "s"
             s = f"{subj} {verb} {noun}"
         s = (s + " " + extra).strip() + "."
     elif state:
@@ -209,29 +211,113 @@ def _rules_english(words):
     return re.sub(r"([.!?] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), text)
 
 
-HINDI_PHRASES = {("GOOD", "MORNING"): "सुप्रभात", ("GOOD", "NIGHT"): "शुभ रात्रि"}
+HINDI_PHRASES = {
+    ("GOOD", "MORNING"): "सुप्रभात", ("GOOD", "NIGHT"): "शुभ रात्रि", ("THANKYOU",): "धन्यवाद",
+    ("HELLO",): "नमस्ते", ("BYE",): "अलविदा", ("SORRY",): "माफ़ कीजिए", ("PLEASE",): "कृपया",
+    ("YES",): "हाँ", ("NO",): "नहीं",
+}
+# Dative subject for "want"/"like": मुझे पानी चाहिए, आपको किताब पसंद है
+HINDI_DATIVE = {"I": "मुझे", "YOU": "आपको", "HE": "उसे", "SHE": "उसे", "WE": "हमें", "THEY": "उन्हें"}
+# Present-tense ending after the verb stem: मैं पढ़ता हूँ, आप पढ़ते हैं, वह पढ़ती है
+HINDI_PRESENT = {"I": "ता हूँ", "YOU": "ते हैं", "HE": "ता है", "SHE": "ती है", "WE": "ते हैं", "THEY": "ते हैं"}
+# Polite commands, said to someone else: कृपया डॉक्टर को बुलाओ
+HINDI_COMMAND = {"HELP": "मदद करो", "WRITE": "लिखो", "SPEAK": "बोलो"}
+HINDI_NOUN_STATES = {"PAIN": "{dat} दर्द है", "DANGER": "{sj} खतरे में {cop}", "DIZZY": "{dat} चक्कर आ रहा है"}
+# Verb forms used in sentences where the gloss word reads as a noun (STUDY = पढ़ाई)
+HINDI_VERB = {"STUDY": "पढ़ना", "EAT": "खाना खाना", "DRINK": "पीना", "WORK": "काम करना", "HELP": "मदद करना"}
+HINDI_PERSONS = {"DOCTOR", "POLICE", "INTERPRETER"}  # take को as objects: डॉक्टर को बुलाओ
+
+
+def _hi(word):
+    return HINDI.get(word, word.lower())
 
 
 def _rules_hindi(words):
-    # ISL gloss is already close to Hindi word order (subject-object-verb).
+    # ISL gloss is close to Hindi order (subject-object-verb), but Hindi still needs its own
+    # grammar: मुझे पानी चाहिए, आप कैसे हैं, कृपया डॉक्टर को बुलाओ.
     seen, uniq = set(), []
     for w in words:  # drop repeats ("I HUNGRY I HUNGRY")
         if w not in seen:
             seen.add(w)
             uniq.append(w)
     words = uniq
-    for key, text in HINDI_PHRASES.items():
-        if tuple(words[: len(key)]) == key:
-            rest = _rules_hindi(words[len(key):]) if words[len(key):] else ""
-            return f"{text}। {rest}".strip()
-    subject = next((w for w in words if w in SUBJECTS), None)
-    parts = [HINDI.get(w, w.lower()) for w in words]
-    if "WANT" in words and subject == "I":  # "मैं ... चाहिए" -> "मुझे ... चाहिए"
-        parts[words.index("I")] = "मुझे"
-    if any(w in STATES for w in words) and not any(w in VERBS for w in words):
-        parts.append(SUBJECTS[subject][3] if subject else "हूँ")
-    text = " ".join(parts)
-    return text + ("?" if any(w in QUESTIONS for w in words) else "।")
+
+    out = []
+    while words:  # leading greetings become their own short sentences
+        for key, text in sorted(HINDI_PHRASES.items(), key=lambda kv: -len(kv[0])):
+            if tuple(words[: len(key)]) == key and (key != ("PLEASE",) or len(words) == 1):
+                out.append(text + ("!" if key == ("HELLO",) else "।"))
+                words = words[len(key):]
+                break
+        else:
+            break
+    if not words:
+        return " ".join(out)
+
+    question = next((w for w in words if w in QUESTIONS), None)
+    rest = [w for w in words if w != question]
+    please = "PLEASE" in rest
+    rest = [w for w in rest if w != "PLEASE"]
+    subject = next((w for w in rest if w in SUBJECTS), None)
+    state = next((w for w in rest if w in STATES or (subject and w in HINDI_NOUN_STATES)), None)
+    verbs = [w for w in rest if w in VERBS]
+    nouns = [w for w in rest if w != state and w not in VERBS and w not in SUBJECTS]
+    if "INDIAN" in nouns:  # adjective first: भारतीय सांकेतिक भाषा
+        nouns.remove("INDIAN")
+        nouns.insert(0, "INDIAN")
+    noun = " ".join(_hi(w) for w in nouns)
+
+    who = subject or ("YOU" if question else "I")
+    sj, cop = SUBJECTS[who][2], SUBJECTS[who][3]
+    dat = HINDI_DATIVE[who]
+    q = _hi(question) if question else ""
+
+    def state_text():
+        if state in HINDI_NOUN_STATES:
+            return HINDI_NOUN_STATES[state].format(sj=sj, cop=cop, dat=dat)
+        return f"{sj} {q} {_hi(state)} {cop}"
+
+    if verbs and not subject and not question and verbs[0] in COMMANDS:
+        v = verbs[0]
+        if v == "HELP" and not noun:
+            s = "मेरी मदद करो"
+        else:
+            obj = noun + (" को" if nouns and nouns[-1] in HINDI_PERSONS else "")
+            s = f"{obj} {HINDI_COMMAND.get(v, _hi(v))}"
+        s = "कृपया " + s
+        please = False
+    elif state and not verbs:
+        s = state_text()
+    elif state:  # "I DIZZY HELP" -> मुझे चक्कर आ रहा है। कृपया मेरी मदद करो
+        s = state_text() + "। " + ("कृपया मेरी मदद करो" if "HELP" in verbs else noun)
+    elif verbs and verbs[0] in ("WANT", "LIKE"):
+        more = [v for v in verbs[1:] if v not in ("WANT", "LIKE")]
+        if verbs[0] == "WANT":
+            tail = f"{HINDI_VERB.get(more[0], _hi(more[0]))} है" if more else "चाहिए"  # मुझे घर जाना है / मुझे पानी चाहिए
+        else:
+            tail = f"{_hi(more[0])} पसंद है" if more else "पसंद है"
+        s = f"{dat} {q} {noun} {tail}"
+    elif verbs:
+        *head, v = HINDI_VERB.get(verbs[0], _hi(verbs[0])).split()  # "काम करना" -> काम + करता है
+        verb = " ".join(head + [v[:-2] + HINDI_PRESENT[who] if v.endswith("ना") else v])
+        s = f"{sj} {q} {noun} {verb}"
+    elif question:
+        if question == "HOW" and not noun:
+            s = f"{sj} कैसे {cop}"
+        else:
+            s = f"{noun} {q} है" if noun else q  # अस्पताल कहाँ है?
+    elif subject:
+        s = f"{sj} {noun}"
+    else:
+        s = noun
+
+    s = " ".join(s.split())
+    if please:
+        s = "कृपया " + s
+    if s.endswith("।"):
+        s = s[:-1]
+    out.append(s + ("?" if question else "!" if len(nouns) == 1 and not subject and not verbs and not state else "।"))
+    return " ".join(out)
 
 
 def rules_sentence(words, lang="hi"):
