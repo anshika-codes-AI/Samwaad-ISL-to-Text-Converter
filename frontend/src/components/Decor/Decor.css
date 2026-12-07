@@ -1,0 +1,183 @@
+/* ---------- Sparkle ---------- */
+
+.sparkle {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sparkle.is-twinkling {
+  animation: twinkle 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.72) rotate(18deg); opacity: 0.65; }
+}
+
+/* ---------- Clay icon tile ---------- */
+
+.icon-tile {
+  --tile-a: #b8abf3;
+  --tile-b: #8e7de0;
+  --tile-glow: rgba(111, 95, 208, 0.35);
+  --tile-disc: rgba(255, 255, 255, 0.28);
+  --tile-dot: #ffd18a;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--tile-size, 112px);
+  height: var(--tile-size, 112px);
+  border-radius: 30%;
+  background:
+    radial-gradient(120% 90% at 25% 15%, rgba(255, 255, 255, 0.55), transparent 45%),
+    linear-gradient(150deg, var(--tile-a), var(--tile-b));
+  box-shadow:
+    inset 0 -8px 16px rgba(0, 0, 0, 0.12),
+    inset 0 6px 12px rgba(255, 255, 255, 0.45),
+    0 18px 30px -14px var(--tile-glow);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) ease;
+}
+
+.icon-tile.size-sm { --tile-size: 56px; }
+.icon-tile.size-md { --tile-size: 112px; }
+.icon-tile.size-lg { --tile-size: 148px; }
+
+.icon-tile-disc {
+  position: absolute;
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: var(--tile-disc);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.4);
+  transform: translate(8%, 6%);
+}
+
+.icon-tile-dot {
+  position: absolute;
+  top: 18%;
+  right: 18%;
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: var(--tile-dot);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.12), 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.icon-tile-icon {
+  position: relative;
+  width: 44%;
+  height: 44%;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+}
+
+.tone-pink {
+  --tile-a: #ffc2dc;
+  --tile-b: #f08bb7;
+  --tile-glow: rgba(240, 139, 183, 0.45);
+  --tile-dot: #fff2a8;
+}
+
+.tone-purple {
+  --tile-a: #c4b8f7;
+  --tile-b: #8e7de0;
+  --tile-glow: rgba(111, 95, 208, 0.4);
+  --tile-dot: #ffd18a;
+}
+
+.tone-cyan {
+  --tile-a: #b2ecf7;
+  --tile-b: #5cc3dc;
+  --tile-glow: rgba(92, 195, 220, 0.45);
+  --tile-dot: #f8a8cb;
+}
+
+.tone-orange {
+  --tile-a: #ffd59c;
+  --tile-b: #ffa63f;
+  --tile-glow: rgba(255, 166, 63, 0.45);
+  --tile-dot: #b6a8f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle.is-twinkling {
+    animation: none;
+  }
+}
+
+/* ---------- 3D tilt (see Tilt.jsx) ---------- */
+
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-out);
+  will-change: transform;
+}
+
+.tilt.is-tilting {
+  transition: transform 90ms linear;
+}
+
+/* Glare that follows the pointer */
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.45), transparent 55%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+  mix-blend-mode: soft-light;
+}
+
+.tilt.is-tilting::after {
+  opacity: 1;
+}
+
+/* Children can pop forward in 3D */
+.tilt .pop {
+  transform: translateZ(40px);
+}
+
+.tilt .pop-sm {
+  transform: translateZ(20px);
+}
+
+/* Gentle idle bob for floating elements */
+.bob {
+  animation: bob 4.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Sparkle that spins in 3D */
+.spin-3d {
+  animation: spin3d 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes spin3d {
+  0%, 35% { transform: perspective(300px) rotateY(0deg); }
+  65%, 100% { transform: perspective(300px) rotateY(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .bob,
+  .spin-3d {
+    animation: none;
+    transform: none;
+  }
+}

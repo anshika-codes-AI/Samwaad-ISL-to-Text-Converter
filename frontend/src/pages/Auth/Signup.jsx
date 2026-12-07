@@ -1,83 +1,91 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { AlertCircle, ArrowRight } from "lucide-react";
 import { signupUser } from "../../services/authService";
-import "./Auth.css";
+import AuthLayout from "./AuthLayout";
+import PasswordField from "./PasswordField";
 
 const Signup = () => {
   const navigate = useNavigate();
-
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: ""
-  });
-
+  const location = useLocation();
+  const from = location.state?.from;
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
+    setForm({ ...form, [e.target.name]: e.target.value });
+    setError("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const result = signupUser(form);
-
+    const result = signupUser({ ...form, name: form.name.trim() });
     if (!result.success) {
       setError(result.message);
       return;
     }
-
-    navigate("/recognition");
+    navigate(from?.pathname || "/recognition", { replace: true, state: from?.state });
   };
 
   return (
-    <div className="auth-page">
-      <form className="auth-card" onSubmit={handleSubmit}>
-        <p className="panel-kicker">Create Account</p>
+    <AuthLayout>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <span className="eyebrow">Create account</span>
         <h1>Join Samwaad</h1>
-        <p className="auth-subtitle">
-          Start translating Indian Sign Language into text and speech.
-        </p>
+        <p className="auth-sub">Save your transcripts and pick up where you left off.</p>
 
-        {error && <div className="auth-error">{error}</div>}
+        {error && (
+          <div className="auth-error" role="alert">
+            <AlertCircle aria-hidden="true" /> {error}
+          </div>
+        )}
 
-        <input
-          name="name"
-          placeholder="Full Name"
-          value={form.name}
-          onChange={handleChange}
-          required
-        />
+        <div className="field">
+          <label htmlFor="signup-name">Name</label>
+          <input
+            id="signup-name"
+            name="name"
+            className="input"
+            value={form.name}
+            onChange={handleChange}
+            autoComplete="name"
+            required
+          />
+        </div>
 
-        <input
-          name="email"
-          type="email"
-          placeholder="Email Address"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
+        <div className="field">
+          <label htmlFor="signup-email">Email</label>
+          <input
+            id="signup-email"
+            name="email"
+            type="email"
+            className="input"
+            value={form.email}
+            onChange={handleChange}
+            autoComplete="email"
+            required
+          />
+        </div>
 
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
+        <PasswordField
+          id="signup-password"
+          label="Password"
           value={form.password}
           onChange={handleChange}
-          required
+          autoComplete="new-password"
+          minLength={6}
         />
+        <p className="field-hint">At least 6 characters.</p>
 
-        <button type="submit">Create Account</button>
+        <button type="submit" className="btn btn-primary btn-lg auth-submit">
+          Create account <ArrowRight aria-hidden="true" />
+        </button>
 
         <p className="auth-switch">
-          Already have an account? <Link to="/login">Sign In</Link>
+          Already have an account? <Link to="/login" state={location.state}>Sign in</Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   );
 };
 

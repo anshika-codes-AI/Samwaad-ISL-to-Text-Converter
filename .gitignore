@@ -26,8 +26,8 @@ backend/temp_videos/
 
 # Generated datasets and artifacts
 processed_landmarks/
-processed_mixed/
-processed_mixed.zip
+
+
 Samwaad_Dataset/
 X_train.npy
 X_val.npy
@@ -35,10 +35,20 @@ X_test.npy
 y_train.npy
 y_val.npy
 y_test.npy
-processed_counts.csv
+
 
 # Logs and local editor files
 *.log
 .DS_Store
 .vscode/
 .idea/
+# Prepared train/val/test arrays (rebuilt by prepare_data.py)
+data_arrays/
+
+# V2 pipeline data (rebuilt by the v2 scripts)
+Samwaad_Dataset_v2/
+landmarks_v2/
+samwaad_colab.zip
+
+# Old files kept for safety (not used by the current pipeline)
+_old_files/

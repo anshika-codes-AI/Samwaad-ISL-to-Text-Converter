@@ -1,7 +1,7 @@
 const SETTINGS_KEY = "samwaad_settings";
 
 const defaultSettings = {
-  confidenceThreshold: 0.75,
+  confidenceThreshold: 0.3,
   recordingDuration: 3,
   autoModeInterval: 5,
   speechRate: 1,

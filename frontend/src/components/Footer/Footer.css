@@ -1,0 +1,39 @@
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-tint);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.footer-brand p {
+  margin-top: 10px;
+  max-width: 340px;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.footer-links a:hover {
+  color: var(--primary-ink);
+}

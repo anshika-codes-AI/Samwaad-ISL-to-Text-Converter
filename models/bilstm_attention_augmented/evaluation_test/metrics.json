@@ -1,0 +1,11 @@
+{
+    "model": "A:\\Final_Samwaad\\Final_Samwaad\\models_augmented\\bilstm_attention_augmented\\best_bilstm_attention_augmented.keras",
+    "split": "test",
+    "samples": 92,
+    "num_classes": 92,
+    "accuracy": 0.6413043478260869,
+    "top3_accuracy": 0.8913043478260869,
+    "accuracy_per_signer": {
+        "4": 0.6413043478260869
+    }
+}

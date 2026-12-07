@@ -1,18 +1,32 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Dictionary from "./pages/Dictionary/Dictionary";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+
 import Navbar from "./components/Navbar/Navbar";
+import Footer from "./components/Footer/Footer";
+import Toaster from "./components/Toaster/Toaster";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 import Landing from "./pages/Landing/Landing";
 import Recognition from "./pages/Recognition/Recognition";
+import Dictionary from "./pages/Dictionary/Dictionary";
 import History from "./pages/History/History";
 import About from "./pages/About/About";
 import Login from "./pages/Auth/Login";
 import Signup from "./pages/Auth/Signup";
 import Settings from "./pages/Settings/Settings";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Navbar />
 
       <Routes>
@@ -37,7 +51,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/history"
           element={
@@ -47,6 +60,9 @@ function App() {
           }
         />
       </Routes>
+
+      <Footer />
+      <Toaster />
     </BrowserRouter>
   );
 }
