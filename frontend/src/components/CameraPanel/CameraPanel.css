@@ -190,7 +190,7 @@
   to { transform: scaleX(1); }
 }
 
-.stage-processing {
+.stage-busy {
   position: absolute;
   inset: 0;
   display: grid;
@@ -200,7 +200,7 @@
   animation: fadeIn 200ms ease both;
 }
 
-.stage-processing svg {
+.stage-busy svg {
   width: 56px;
   height: 56px;
   color: #c9bffa;

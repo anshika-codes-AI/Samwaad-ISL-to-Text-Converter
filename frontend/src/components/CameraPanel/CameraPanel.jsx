@@ -81,7 +81,7 @@ const CameraPanel = ({
             )}
 
             {isProcessing && (
-              <div className="stage-processing">
+              <div className="stage-busy">
                 <Scan aria-hidden="true" />
               </div>
             )}
